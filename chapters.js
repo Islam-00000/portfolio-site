@@ -21,6 +21,16 @@
  const web=makeWeb($('.city-web'),'threadA'),web2=makeWeb($('.contact-web'),'threadB')
  const hero=$('#home'),intro=$('.intro'),ribbon=$('.sash'),band=$('.sash div'),contact=$('#contact')
  const panels=all('.slot').map((slot,i)=>({slot,card:slot.querySelector('button'),img:slot.querySelector('img'),num:slot.querySelector('.inkNumber'),i}))
+ const simpleCards=matchMedia('(max-width:1024px),(any-pointer:coarse),(max-height:610px)')
+ simpleCards.addEventListener('change',()=>{
+  for(const {card,img,num} of panels){
+   card.style.removeProperty('transform')
+   card.style.removeProperty('opacity')
+   img.style.removeProperty('transform')
+   num.style.removeProperty('translate')
+  }
+  request()
+ })
  const entries=['.bio > div:first-child','.portrait','.bio > div:last-child','.showroom','.lab > div:last-child','#work h2','#contact h2','#contact .actions'].map((s,i)=>({el:$(s),i}))
  const lengths=Array.from(web2.querySelectorAll('path')).map(el=>[el,el.getTotalLength()])
  lengths.forEach(([el,d])=>{el.style.strokeDasharray=d})
@@ -44,6 +54,7 @@
   }
   let r=ribbon.getBoundingClientRect()
   if(r.bottom>0&&r.top<h)band.style.transform='translate3d('+(-23-clamp(1-r.top/h)*19)+'%,0,0)'
+  if(!simpleCards.matches){
   const metrics=panels.map(({slot})=>slot.getBoundingClientRect())
   panels.forEach(({card,img,num,i},j)=>{
    const rect=metrics[j]
@@ -59,6 +70,7 @@
    img.style.transform='translateY('+((1-glide)*21)+'%) rotate('+(direction*(1-glide)*-20)+'deg)'
    num.style.translate=direction*(1-glide)*-17+'% 0'
   })
+  }
   let end=contact.getBoundingClientRect()
   const fill=clamp((h-end.top)/Math.min(end.height,h*.8))
   for(let [el,d] of lengths)el.style.strokeDashoffset=d*(1-fill)

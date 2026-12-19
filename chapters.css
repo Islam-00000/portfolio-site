@@ -100,3 +100,14 @@ main{overflow:clip}
 @media(max-height:520px){#work{padding-top:27px}#grid{margin-top:19px}}
 @media(prefers-reduced-motion:reduce){.burst,.project:after{display:none}}
 @media print{.slot{position:static}.sash,.burst{display:none}}
+
+/* Touch scrolling: keep all cards in normal flow and off the 3D stack. */
+@media(max-width:1024px),(any-pointer:coarse),(max-height:610px){
+ #grid .slot{position:relative;top:auto;perspective:none;margin-bottom:24px;scroll-margin-top:90px}
+ #grid .slot:last-child{margin-bottom:0}
+ #grid .project{transform:none;opacity:1;box-shadow:none;-webkit-tap-highlight-color:transparent}
+ #grid .project:after{display:none}
+ #grid .poster{clip-path:none;overflow:hidden}
+ #grid .poster img{transform:none;scale:none;transition:none}
+ #grid .project:active .viewCase{background:white;color:#100e11}
+}
