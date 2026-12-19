@@ -111,3 +111,28 @@ main{overflow:clip}
  #grid .poster img{transform:none;scale:none;transition:none}
  #grid .project:active .viewCase{background:white;color:#100e11}
 }
+
+/* Animate the artwork only. The slot is an untransformed scroll reference. */
+@supports (animation-timeline: view()) and (animation-range: cover 0% cover 100%) {
+ @media (max-width:1024px),(any-pointer:coarse),(max-height:610px){
+  @media (prefers-reduced-motion:no-preference){
+   html:not(.lite) #grid .slot{view-timeline:--project block;--lean:6deg;--drift:-12px}
+   html:not(.lite) #grid .slot:nth-child(even){--lean:-6deg;--drift:12px}
+   html:not(.lite) #grid .poster img,html:not(.lite) #grid .inkNumber{
+    animation:phoneGlide auto linear both;
+    animation-timeline:--project;
+    animation-range:cover 0% cover 92%;
+   }
+   html:not(.lite) #grid .inkNumber{animation-name:numberGlide}
+  }
+ }
+}
+@keyframes phoneGlide{
+ from{transform:translateY(8%) rotate(var(--lean)) scale(.94)}
+ 52%{transform:translateY(0) rotate(0deg) scale(1)}
+ to{transform:translateY(-3%) rotate(calc(var(--lean) * -.5)) scale(1)}
+}
+@keyframes numberGlide{
+ from{translate:var(--drift) -12px}
+ to{translate:calc(-1 * var(--drift)) 12px}
+}
